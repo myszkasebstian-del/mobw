@@ -7,16 +7,17 @@
   <title>mDowód — Android UI 1:1</title>
   <style>
     :root {
-      --bg-app: #f4f6f9;
+      --bg-outer: #f5f7fa;
+      --bg-app: #f5f7fa;
       --surface: #ffffff;
-      --ink: #1f2937;
-      --muted: #5b6575;
+      --ink: #1e2633;
+      --muted: #647081;
       --blue: #1665e8;
       --green: #388338;
-      --divider: #e6eaf0;
+      --divider: #e8ecf2;
       --card-radius: 18px;
-      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-btn: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --shadow-btn: 0 3px 10px rgba(15, 23, 42, 0.05);
       --font-android: "Roboto", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
@@ -28,15 +29,7 @@
     html, body {
       margin: 0;
       min-height: 100dvh;
-      background:
-        repeating-linear-gradient(
-          -62deg,
-          rgba(255, 255, 255, 0.24) 0,
-          rgba(255, 255, 255, 0.24) 10px,
-          rgba(147, 184, 224, 0.16) 10px,
-          rgba(147, 184, 224, 0.16) 56px
-        ),
-        linear-gradient(180deg, #cfe0f2 0%, #b7cfe8 100%);
+      background: var(--bg-outer);
       font-family: var(--font-android);
       color: var(--ink);
       display: grid;
@@ -46,28 +39,26 @@
     .android-device {
       width: 100%;
       max-width: 412px;
-      height: 100dvh;
-      max-height: 915px;
+      min-height: 100dvh;
       background: var(--bg-app);
       display: flex;
       flex-direction: column;
       position: relative;
-      overflow: hidden;
-      border-radius: 28px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      overflow-x: hidden;
     }
 
-    @media (max-width: 440px) {
+    @media (min-width: 441px) {
       .android-device {
-        max-width: 100%;
-        max-height: none;
-        border-radius: 0;
-        box-shadow: none;
+        height: 100dvh;
+        max-height: 915px;
+        border-radius: 28px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+        overflow: hidden;
       }
     }
 
     .top-chrome {
-      background: #f5f7fa;
+      background: var(--bg-app);
       padding-top: env(safe-area-inset-top, 0px);
     }
 
@@ -90,7 +81,7 @@
     }
 
     .app-bar {
-      height: 50px;
+      height: 48px;
       padding: 0 10px;
       display: grid;
       grid-template-columns: 92px 1fr 44px;
@@ -112,7 +103,7 @@
       font-weight: 500;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       padding: 8px 4px;
     }
 
@@ -140,7 +131,7 @@
 
     .timestamp {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #6b7280;
       padding: 2px 16px 14px;
       font-variant-numeric: tabular-nums;
@@ -162,25 +153,41 @@
       box-shadow: var(--shadow-card);
     }
 
+    /* Tło karty: wyciszony kontrast po prawej i bezpieczny kadr orła oraz RP */
     .doc-card {
       position: relative;
       overflow: hidden;
       background:
         linear-gradient(
           90deg,
-          rgba(247, 250, 254, 0.35) 0%,
-          rgba(247, 250, 254, 0.05) 55%,
-          rgba(210, 228, 247, 0.15) 100%
+          rgba(255, 255, 255, 0.90) 0%,
+          rgba(247, 250, 254, 0.72) 48%,
+          rgba(232, 242, 252, 0.48) 100%
         ),
-        url("Gemini_Generated_Image_eb9e3c87db1b295d.jpeg") 82% center / cover no-repeat;
+        url("karta-tlo.jpg") 84% center / auto 106% no-repeat,
+        linear-gradient(150deg, #f7fafe 0%, #d4e5f7 100%);
       padding: 16px 16px 18px;
+    }
+
+    .doc-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        circle at 80% 54%,
+        rgba(247, 250, 254, 0.36) 0%,
+        rgba(247, 250, 254, 0.12) 60%,
+        rgba(205, 225, 246, 0.14) 100%
+      );
     }
 
     .doc-card__content {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: 124px 1fr;
+      grid-template-columns: 122px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -188,83 +195,97 @@
     .left-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .photo-box {
-      width: 124px;
-      height: 160px;
+      width: 122px;
+      height: 158px;
       border-radius: 12px;
       overflow: hidden;
-      background: #cfd5dc;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      background: #d4d8dd;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
     .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(100%) contrast(1.04);
+      filter: grayscale(100%) contrast(1.03);
       display: block;
     }
 
+    /* Flaga podzielona na dwie warstwy — brak czerwonego paska na górze */
     .flag-pl {
-      width: 68px;
-      height: 43px;
+      position: relative;
+      width: 66px;
+      height: 42px;
       border-radius: 5px;
       overflow: hidden;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-      background: linear-gradient(to bottom, #ffffff 0 50%, #dc143c 50% 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      background: #ffffff;
+    }
+
+    .flag-pl::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      background: #dc143c;
     }
 
     .emblem-row {
       display: flex;
       align-items: center;
       gap: 8px;
+      opacity: 0.78;
     }
 
     .emblem-text {
-      font-size: 11px;
-      line-height: 1.25;
-      color: #7c8594;
+      font-size: 10.5px;
+      line-height: 1.22;
+      color: #7c8696;
       font-weight: 500;
     }
 
     .fields {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       padding-top: 2px;
     }
 
     .field__value {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
-      line-height: 1.2;
-      color: #1f2937;
+      line-height: 1.18;
+      color: var(--ink);
       letter-spacing: 0.01em;
       font-variant-numeric: tabular-nums;
     }
 
     .field__label {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 400;
-      line-height: 1.25;
-      color: #4b5563;
+      line-height: 1.22;
+      color: var(--muted);
       margin-top: 1px;
     }
 
     .status-strip {
       background: var(--surface);
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
+      border-top: 1px solid rgba(226, 232, 240, 0.45);
     }
 
     .status-strip__text {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--green);
       letter-spacing: -0.01em;
@@ -274,7 +295,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      padding: 4px 2px 6px;
+      padding: 2px 2px 6px;
     }
 
     .shortcut {
@@ -284,13 +305,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       cursor: pointer;
     }
 
     .shortcut__circle {
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: var(--surface);
       box-shadow: var(--shadow-btn);
@@ -304,8 +325,8 @@
     }
 
     .shortcut__label {
-      font-size: 12px;
-      line-height: 1.25;
+      font-size: 11.5px;
+      line-height: 1.22;
       font-weight: 500;
       color: #374151;
       text-align: center;
@@ -318,7 +339,7 @@
     }
 
     .bottom-nav {
-      height: 64px;
+      height: 62px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       align-items: center;
@@ -334,7 +355,7 @@
       justify-content: center;
       gap: 4px;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       color: #6b7280;
       cursor: pointer;
@@ -346,16 +367,38 @@
     }
 
     .gesture-bar {
-      height: 22px;
+      height: 20px;
       display: grid;
       place-items: center;
     }
 
     .gesture-pill {
-      width: 118px;
+      width: 116px;
       height: 4px;
       border-radius: 999px;
       background: #111827;
+    }
+
+    @media (max-width: 360px) {
+      .doc-card {
+        background:
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.92) 0%,
+            rgba(247, 250, 254, 0.75) 50%,
+            rgba(232, 242, 252, 0.52) 100%
+          ),
+          url("karta-tlo.jpg") 78% center / auto 104% no-repeat,
+          #f7fafe;
+      }
+      .doc-card__content {
+        grid-template-columns: 112px 1fr;
+        gap: 12px;
+      }
+      .photo-box {
+        width: 112px;
+        height: 146px;
+      }
     }
   </style>
 </head>
@@ -416,9 +459,9 @@
               <div class="flag-pl" aria-label="Flaga Polski"></div>
 
               <div class="emblem-row">
-                <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true">
-                  <path d="M3 2 H31 V22 C31 32 17 38 17 38 C17 38 3 32 3 22 Z" fill="#9ca3af"/>
-                  <path d="M17 6l2.6 4.2 4.6-2-2 5 5.2 2.4-5.2 3.2 2.6 7-5.8-2.2-2 6.8-2-6.8-5.8 2.2 2.6-7-5.2-3.2 5.2-2.4-2-5 4.6 2z" fill="#f3f4f6"/>
+                <svg width="32" height="38" viewBox="0 0 34 40" aria-hidden="true">
+                  <path d="M3 2 H31 V22 C31 32 17 38 17 38 C17 38 3 32 3 22 Z" fill="#a8b0bd"/>
+                  <path d="M17 6l2.6 4.2 4.6-2-2 5 5.2 2.4-5.2 3.2 2.6 7-5.8-2.2-2 6.8-2-6.8-5.8 2.2 2.6-7-5.2-3.2 5.2-2.4-2-5 4.6 2z" fill="#f8fafc"/>
                 </svg>
                 <div class="emblem-text">Rzeczpospolita<br/>Polska</div>
               </div>
@@ -450,9 +493,9 @@
         </section>
 
         <section class="status-strip" aria-label="Status dokumentu">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <circle cx="18" cy="18" r="15.5" stroke="#388338" stroke-width="2.6"/>
-            <path d="M11.5 18.5 L16 23 L25 13.5" stroke="#388338" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="15.5" stroke="#388338" stroke-width="2.5"/>
+            <path d="M11.5 18.5 L16 23 L25 13.5" stroke="#388338" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div class="status-strip__text">Dokument ważny</div>
         </section>
@@ -461,7 +504,7 @@
       <section class="shortcuts" aria-label="Skróty">
         <button class="shortcut" type="button">
           <span class="shortcut__circle">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 10V6a1 1 0 0 1 1-1h4M18 5h4a1 1 0 0 1 1 1v4M23 18v4a1 1 0 0 1-1 1h-4M10 23H6a1 1 0 0 1-1-1v-4"/>
               <path d="M10.5 14.2l2.4 2.4 5.1-5.2"/>
             </svg>
@@ -471,7 +514,7 @@
 
         <button class="shortcut" type="button">
           <span class="shortcut__circle">
-            <svg width="30" height="22" viewBox="0 0 32 24" aria-hidden="true">
+            <svg width="28" height="20" viewBox="0 0 32 24" aria-hidden="true">
               <defs>
                 <linearGradient id="id-grad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#93c5fd"/>
@@ -486,7 +529,7 @@
 
         <button class="shortcut" type="button">
           <span class="shortcut__circle">
-            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linejoin="round">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#2563eb" stroke-width="1.9" stroke-linejoin="round">
               <path d="M14 4l7.5 3.3v6.2c0 5-3.2 8.7-7.5 10.5-4.3-1.8-7.5-5.5-7.5-10.5V7.3L14 4z"/>
               <rect x="11.2" y="13.2" width="5.6" height="4.6" rx="1"/>
               <path d="M12.5 13.2v-1.6a1.5 1.5 0 0 1 3 0v1.6"/>
@@ -527,3 +570,39 @@
         <button class="nav-btn" type="button">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round">
             <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>
+            <path d="M8 12h8M12 8v8"/>
+          </svg>
+          <span>Kod QR</span>
+        </button>
+
+        <button class="nav-btn" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8">
+            <rect x="4" y="4" width="6.2" height="6.2" rx="1.4"/>
+            <rect x="13.8" y="4" width="6.2" height="6.2" rx="1.4"/>
+            <rect x="4" y="13.8" width="6.2" height="6.2" rx="1.4"/>
+            <rect x="13.8" y="13.8" width="6.2" height="6.2" rx="1.4"/>
+          </svg>
+          <span>Więcej</span>
+        </button>
+      </nav>
+
+      <div class="gesture-bar" aria-hidden="true">
+        <div class="gesture-pill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          b.classList.remove('is-active');
+          b.removeAttribute('aria-current');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-current', 'page');
+      });
+    });
+  </script>
+</body>
+</html>
